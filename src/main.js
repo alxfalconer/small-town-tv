@@ -1,10 +1,15 @@
-import '@fontsource/vt323';
+import '@fontsource/dosis/700.css';
+import '@fontsource/saira-semi-condensed/600.css';
+import '@fontsource/barlow-semi-condensed/600.css';
 import './style.css';
 import channels from '../data/channels.json';
 import { DRIFT_MS, DRIFT_TOL } from './config.js';
 import { now, at, onAir } from './schedule.js';
 import { paint } from './board.js';
 import { burst } from './static.js';
+import './grain.js';
+
+document.documentElement.dataset.font = new URLSearchParams(location.search).get('font') || 1; // temporary: compare CG fonts
 
 const $ = id => document.getElementById(id);
 const tv = $('tv'), v = $('vid'), id = $('ident');
