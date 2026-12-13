@@ -1,0 +1,14 @@
+# Small Town TV
+
+A scheduled web broadcast: every viewer sees the same frame at the same moment. Static Vite site, no server.
+
+```sh
+npm install
+npm run placeholders   # needs ffmpeg with drawtext (macOS: brew install ffmpeg-full)
+npm run dev            # http://localhost:5173  (add ?t=2026-12-14T03:00:00-06:00 to fake the clock)
+npm run build          # dist/ (includes public/media/)
+```
+
+**Swap in a master:** replace `public/media/epNN.mp4` (H.264/AAC MP4, `-movflags +faststart`), then run `npm run durations` to write real lengths into `data/channels.json`. Rebuild.
+
+Schedule: `data/channels.json`. Bulletin slides: `data/bulletin.json` (`template` is `notice` or `list`). Epoch, hours and timings: `src/config.js`.

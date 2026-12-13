@@ -1,0 +1,9 @@
+[
+  { "template": "notice", "heading": "WELCOME, NEIGHBORS", "lines": ["YOU ARE WATCHING", "SMALL TOWN TV", "PULL UP A CHAIR AND STAY AWHILE"] },
+  { "template": "list", "heading": "COMMUNITY CALENDAR", "lines": ["POTLUCK SUPPER SATURDAY... 5 PM AT THE COMMUNITY HALL... BRING A DISH TO SHARE...", "YARD SALES ALL ALONG MAIN STREET... SATURDAY MORNING... EARLY BIRDS WELCOME...", "LIBRARY STORY HOUR... TUESDAY AND THURSDAY... 10 AM..."] },
+  { "template": "notice", "heading": "", "lines": ["A CANDY MOUNTAIN", "FILM CO.", "PRESENTATION"] },
+  { "template": "list", "heading": "PUBLIC NOTICE", "lines": ["BURN BAN IN EFFECT FOR THE COUNTY... NO OPEN FIRES UNTIL FURTHER NOTICE...", "ROAD WORK ON COUNTY ROAD 12... EXPECT DELAYS... ONE LANE NEAR THE CREEK BRIDGE...", "FARMERS MARKET... SATURDAYS 7 AM TO NOON... ON THE SQUARE..."] },
+  { "template": "notice", "heading": "HAPPY BIRTHDAY", "lines": ["TO A VERY SPECIAL NEIGHBOR", "FROM ALL OF US", "ON THE OLD RIVER ROAD"] },
+  { "template": "list", "heading": "LOST AND FOUND", "lines": ["FOUND... RED HEELER NEAR THE FEED STORE... FRIENDLY... NO COLLAR...", "LOST... READING GLASSES... BROWN CASE... LEFT AT THE BALLFIELD..."] },
+  { "template": "notice", "heading": "THIS WEEK", "lines": ["CLEAR SKIES TONIGHT", "LOW NEAR 38", "CHECK ON YOUR NEIGHBORS"] }
+]
