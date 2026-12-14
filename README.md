@@ -13,4 +13,4 @@ npm run build          # dist/ (includes public/media/)
 
 Type specimen: `/specimen.html` (`?font=1–6` on the site; to use a licensed font, add one `@font-face` and set `--font` in `src/style.css`).
 
-Schedule: `data/channels.json`. Bulletin slides: `data/bulletin.json` (`template` is `notice` or `list`). Epoch, hours and timings: `src/config.js`.
+Schedule: `data/channels.json`. Bulletin slides: `data/bulletin.json` (`template` is `notice` or `list`). Epoch, hours, timings and weather location: `src/config.js` (live conditions from Open-Meteo, free, no key).

@@ -1,9 +1,10 @@
 import slides from '../data/bulletin.json';
 import { SLIDE_MS } from './config.js';
 import { central } from './schedule.js';
+import { weather } from './weather.js';
 
 const HTML = `<div class="block"><h1></h1>
-  <div class="band"><span class="date"></span><span class="info"></span><span class="time"></span></div>
+  <div class="band"><div><div class="info"></div><div class="wx"></div></div><div><div class="date"></div><div class="time"></div></div></div>
   <article class="slide"></article>
   <nav class="dial"><a data-ch="3">CH 3 OZARKS</a><a data-ch="4">CH 4 DELTA</a></nav></div>`;
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
@@ -20,6 +21,7 @@ export function board(root) {
     q('.time').textContent = `${c.hour % 12 || 12}:${c.minute}:${c.second} ${c.hour < 12 ? 'AM' : 'PM'}`;
     q('h1').textContent = header;
     q('.info').textContent = info;
+    q('.wx').textContent = weather();
     const key = JSON.stringify(slide);
     if (key === last) return;
     last = key;
