@@ -1,7 +1,7 @@
 import { FONTS } from './fonts.js';
 import './style.css';
 import channels from '../data/channels.json';
-import { DRIFT_MS, DRIFT_TOL, REVEAL_MS } from './config.js';
+import { DRIFT_MS, DRIFT_TOL, REVEAL_MS, HOLD_MS, LINE_MS, RETURN_MS, CALM_MS } from './config.js';
 import { now, at, onAir } from './schedule.js';
 import { board } from './board.js';
 import './grain.js';
@@ -90,6 +90,28 @@ tv.addEventListener('click', () => ch !== 2 && (ident(), sync()));
 v.addEventListener('loadedmetadata', () => sync(0));
 v.addEventListener('ended', frame);
 document.addEventListener('visibilitychange', () => document.hidden || sync());
+// Page-load build. Paced by elapsed time, so a throttled tab catches up instead of crawling.
+// Any key, click, tap or swipe completes it; the same press still tunes.
+function build() {
+  let seen = 0;
+  try { seen = +localStorage.getItem('stv-seen') || 0; localStorage.setItem('stv-seen', Date.now()); } catch {}
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hold = calm ? CALM_MS : Date.now() - seen < RETURN_MS ? 0 : HOLD_MS;
+  const start = performance.now(), ev = ['keydown', 'pointerdown', 'touchstart'];
+  let timer;
+  const done = () => (clearTimeout(timer), paint.reveal(Infinity), ev.forEach(t => removeEventListener(t, done, true)));
+  const step = () => {
+    const t = Math.max(0, performance.now() - start - hold);
+    const n = calm ? Infinity : Math.floor(t / LINE_MS) + 1;
+    if (paint.reveal(n) <= n) return done();
+    timer = setTimeout(step, LINE_MS - t % LINE_MS);
+  };
+  ev.forEach(t => addEventListener(t, done, { capture: true, passive: true }));
+  paint.reveal(0);
+  timer = setTimeout(step, hold);
+}
+
 setInterval(frame, 250);
 setInterval(sync, DRIFT_MS);
+build();
 tune(2, true);
