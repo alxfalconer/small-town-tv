@@ -3,7 +3,7 @@ import { SLIDE_MS } from './config.js';
 import { central } from './schedule.js';
 
 const HTML = `<div class="block"><h1></h1>
-  <div class="band"><div><span class="date"></span><span class="time"></span></div><div class="info"></div></div>
+  <div class="band"><span class="date"></span><span class="info"></span><span class="time"></span></div>
   <article class="slide"></article>
   <nav class="dial"><a data-ch="3">CH 3 OZARKS</a><a data-ch="4">CH 4 DELTA</a></nav></div>`;
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });

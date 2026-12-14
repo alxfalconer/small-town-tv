@@ -21,8 +21,9 @@ html, body { height: 100%; background: #161314; overflow: hidden; overscroll-beh
 @container (orientation: portrait) { .block { width: 86cqw; } }
 .board h1 { font: inherit; font-size: 1.3em; text-align: center; margin-bottom: .9em; }
 .band, .list .slide h2 { padding: .45em 1.2em; background: #161314; border-block: 2px solid #3fbf4f; }
-.band > div:first-child { display: flex; justify-content: space-between; }
-.info { text-align: center; }
+.band { display: grid; grid-template-columns: 1fr auto; column-gap: 2em; } /* info left; date over time right */
+.info { grid-area: 1 / 1 / span 2; }
+.date, .time { grid-column: 2; text-align: right; }
 .slide { display: flex; flex-direction: column; justify-content: center; gap: .5em; min-height: 8em; margin: 1.6em 0; text-align: center; }
 .slide h2 { font: inherit; }
 .list .slide { justify-content: flex-start; text-align: left; }
