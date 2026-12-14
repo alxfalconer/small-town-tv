@@ -1,9 +1,9 @@
 [
-  { "template": "notice", "heading": "WELCOME, NEIGHBORS", "lines": ["YOU ARE WATCHING SMALL TOWN TV", "PULL UP A CHAIR"] },
-  { "template": "list", "heading": "COMMUNITY CALENDAR", "lines": ["POTLUCK SUPPER... SAT 5 PM...", "YARD SALES ON MAIN... SAT MORNING...", "STORY HOUR... TUES & THURS 10 AM..."] },
+  { "template": "notice", "heading": "TODAY", "lines": ["SUNRISE 7:08.", "SUNSET 5:02.", "NOTHING ELSE IS SCHEDULED."] },
+  { "template": "list", "heading": "THIS WEEK", "lines": ["SUPPER AT THE HALL. SATURDAY, 5 PM.", "STORY HOUR. TUESDAY, 10 AM.", "THE MARKET IS CLOSED FOR THE SEASON."] },
   { "template": "notice", "heading": "", "lines": ["A CANDY MOUNTAIN FILM CO.", "PRESENTATION"] },
-  { "template": "list", "heading": "PUBLIC NOTICE", "lines": ["BURN BAN... NO OPEN FIRES...", "ROAD WORK ON COUNTY ROAD 12...", "FARMERS MARKET... SAT 7 AM TO NOON..."] },
-  { "template": "notice", "heading": "HAPPY BIRTHDAY", "lines": ["TO A VERY SPECIAL NEIGHBOR", "FROM ALL OF US"] },
-  { "template": "list", "heading": "LOST AND FOUND", "lines": ["FOUND... RED HEELER NEAR FEED STORE...", "LOST... GLASSES IN A BROWN CASE..."] },
-  { "template": "notice", "heading": "THIS WEEK", "lines": ["CLEAR SKIES TONIGHT... LOW NEAR 38", "CHECK ON YOUR NEIGHBORS"] }
+  { "template": "list", "heading": "NOTICES", "lines": ["THE BURN BAN REMAINS IN EFFECT.", "COUNTY ROAD 12 IS DOWN TO ONE LANE.", "THE LOW-WATER BRIDGE IS OPEN AGAIN."] },
+  { "template": "notice", "heading": "FOUND", "lines": ["A RED DOG NEAR THE FEED STORE.", "IT HAS BEEN FED."] },
+  { "template": "notice", "heading": "ON THIS CHANNEL", "lines": ["NOTHING IS ON DEMAND.", "EVERYONE SEES THE SAME THING."] },
+  { "template": "list", "heading": "OBSERVED", "lines": ["RIVER, HIGH AND BROWN.", "FIRST FROST ON THE TRUCKS.", "GEESE GOING OVER AT DUSK."] }
 ]

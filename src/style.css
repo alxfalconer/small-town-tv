@@ -1,49 +1,50 @@
+/* Typeface: to use a licensed font, add its @font-face block here and point --font at it. */
+:root { --font: 'Instrument Sans'; }
+
 * { margin: 0; box-sizing: border-box; }
 html, body { height: 100%; background: #161314; overflow: hidden; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 
-#tv {
-  position: fixed; inset: 0; overflow: hidden; color: #ebe6dc; font: 700 16px Dosis, sans-serif; text-transform: uppercase; cursor: default;
-  --soft: -.7px 0 rgba(255, 70, 70, .28), .7px 0 rgba(60, 220, 255, .22), 0 0 1.5px rgba(235, 230, 220, .2); /* signal bleed + faint bloom */
-}
-[data-font="2"] #tv { font-family: 'Saira Semi Condensed', sans-serif; font-weight: 600; }
-[data-font="3"] #tv { font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600; }
-
+/* A screen: sized container, everything inside scales with it */
+.tv { container-type: size; position: relative; overflow: hidden; background: #161314; color: #ebe6dc; font: 500 16px var(--font), sans-serif; text-transform: uppercase; cursor: default; }
+#tv { position: fixed; inset: 0; }
+#screen { position: absolute; inset: 0; }
 #vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #161314; }
-#tv:not([data-kind=video]) #vid, [data-kind=video] #board, [data-kind=standby] #dial { visibility: hidden; }
+#tv:not([data-kind=video]) #vid, [data-kind=video] #board, [data-kind=standby] .dial { visibility: hidden; }
 
-/* Bulletin: full-bleed red, small centered block */
-#board { position: absolute; inset: 0; display: grid; place-items: center; background: #b51b20; font-size: max(2.5vmin, 13px); }
-#board.list { background: #8a1418; }
-.block, #ident { line-height: 1.25; letter-spacing: .06em; text-shadow: var(--soft); filter: blur(.3px); }
-.block { width: min(56vw, 40em); }
-@media (orientation: portrait) { .block { width: 86vw; } }
-h1 { font-size: 1.3em; text-align: center; margin-bottom: .9em; }
-.band, .list #slide h2 { padding: .45em 1.2em; background: #161314; border-block: 2px solid #3fbf4f; }
+/* Signal settling after a cut; transition.js drives --k from 1 to 0 */
+#screen.settling { filter: url(#reg); }
+.settling > * { filter: blur(calc(var(--k) * 6px)) contrast(calc(1 - var(--k) * .2)); }
+
+/* Bulletin: full-bleed station red, small centered block */
+.board { position: absolute; inset: 0; display: grid; place-items: center; background: #b51b20; font-size: max(2.5cqmin, 13px); }
+.block, .ident { line-height: 1.25; letter-spacing: .08em; filter: blur(.3px); }
+.block { width: min(56cqw, 40em); }
+@container (orientation: portrait) { .block { width: 86cqw; } }
+.board h1 { font: inherit; font-size: 1.3em; text-align: center; margin-bottom: .9em; }
+.band, .list .slide h2 { padding: .45em 1.2em; background: #161314; border-block: 2px solid #3fbf4f; }
 .band > div:first-child { display: flex; justify-content: space-between; }
-#info { text-align: center; }
-#slide { display: flex; flex-direction: column; justify-content: center; gap: .5em; min-height: 9em; margin: 1.6em 0; text-align: center; }
-#slide h2 { font: inherit; }
-.list #slide { justify-content: flex-start; text-align: left; }
-.list #slide h2 { margin-bottom: .4em; text-align: center; }
-.list #slide p::before { content: '* '; }
-#dial { display: flex; justify-content: center; gap: 3em; }
-#dial a { cursor: pointer; }
+.info { text-align: center; }
+.slide { display: flex; flex-direction: column; justify-content: center; gap: .5em; min-height: 8em; margin: 1.6em 0; text-align: center; }
+.slide h2 { font: inherit; }
+.list .slide { justify-content: flex-start; text-align: left; }
+.list .slide h2 { margin-bottom: .4em; text-align: center; }
+.dial { display: flex; justify-content: center; gap: 3em; }
+.dial a { cursor: pointer; }
 
-#ident {
-  position: absolute; top: max(4vmin, env(safe-area-inset-top)); left: max(4vmin, env(safe-area-inset-left));
-  font-size: max(2.4vmin, 12px); white-space: pre; pointer-events: none; opacity: 0; transition: opacity 1s;
+.ident {
+  position: absolute; top: max(4cqmin, env(safe-area-inset-top)); left: max(4cqmin, env(safe-area-inset-left));
+  font-size: max(2.4cqmin, 12px); white-space: pre; pointer-events: none; opacity: 0; transition: opacity 1s;
 }
-#ident.on { opacity: 1; transition: none; }
+.ident.on { opacity: 1; transition: none; }
 
-#vignette, #snow, #grain { position: absolute; inset: 0; pointer-events: none; }
-#vignette { background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, .22)); }
-#snow { width: 100%; height: 100%; }
-
-/* ~24fps: 12 jumps per .5s */
-#grain { inset: -256px; opacity: .09; will-change: transform; animation: grain .5s steps(1) infinite; }
+/* Grain: base opacity here; transition.js swells it. Child jumps 12 times per .5s (~24fps). */
+#grain { position: absolute; inset: 0; pointer-events: none; opacity: .06; }
+#grain i { position: absolute; inset: -512px; image-rendering: pixelated; will-change: transform; animation: grain .5s steps(1) infinite; }
 @keyframes grain {
   0% { transform: translate(0, 0); } 8% { transform: translate(-97px, 53px); } 17% { transform: translate(41px, -180px); }
   25% { transform: translate(-200px, -31px); } 33% { transform: translate(130px, 88px); } 42% { transform: translate(-58px, 211px); }
   50% { transform: translate(176px, -122px); } 58% { transform: translate(-151px, 147px); } 67% { transform: translate(77px, 19px); }
   75% { transform: translate(-23px, -237px); } 83% { transform: translate(219px, 166px); } 92% { transform: translate(-188px, -96px); }
 }
+@media (prefers-reduced-motion: reduce) { #grain i { animation: none; } }
+svg { position: absolute; }

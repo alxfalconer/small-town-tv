@@ -1,21 +1,22 @@
-import '@fontsource/dosis/700.css';
-import '@fontsource/saira-semi-condensed/600.css';
-import '@fontsource/barlow-semi-condensed/600.css';
+import { FONTS } from './fonts.js';
 import './style.css';
 import channels from '../data/channels.json';
 import { DRIFT_MS, DRIFT_TOL } from './config.js';
 import { now, at, onAir } from './schedule.js';
-import { paint } from './board.js';
-import { burst } from './static.js';
+import { board } from './board.js';
+import { transition } from './transition.js';
+import { unlock } from './audio.js';
 import './grain.js';
 
-document.documentElement.dataset.font = new URLSearchParams(location.search).get('font') || 1; // temporary: compare CG fonts
+const font = FONTS[new URLSearchParams(location.search).get('font') - 1]; // temporary: ?font=1–6
+if (font) document.documentElement.style.setProperty('--font', `'${font.family}'`);
 
 const $ = id => document.getElementById(id);
 const tv = $('tv'), v = $('vid'), id = $('ident');
 const CH = { 2: { ch: 2, name: 'BULLETIN' }, ...Object.fromEntries(channels.map(c => [c.ch, c])) };
 const ORDER = Object.keys(CH).map(Number);
-let ch, cur = {}, idTimer;
+const paint = board($('board'));
+let ch, want, cur = {}, idTimer;
 
 const item = () => ch === 2 ? { key: '2' } : at(CH[ch], now());
 const url = src => src.replace(/^public\//, import.meta.env.BASE_URL);
@@ -40,7 +41,7 @@ function show(it) {
 }
 
 // Bulletin content for every non-video state.
-function board(it) {
+function content(it) {
   const name = CH[ch].name;
   if (it.standby) return { header: name, info: 'STANDBY', slide: { template: 'notice', heading: '', lines: [`UP NEXT: ${it.next.title}`, it.next.town] } };
   if (ch !== 2) return { info: `${name} RESUMES 6:00 AM` };
@@ -50,7 +51,7 @@ function board(it) {
 function frame() {
   const it = item();
   if (it.key !== cur.key) show(it);
-  if (!cur.src) paint(now(), board(cur));
+  if (!cur.src) paint(now(), content(cur));
 }
 
 function sync(tol = DRIFT_TOL) {
@@ -61,15 +62,20 @@ function sync(tol = DRIFT_TOL) {
   if (v.paused) v.play().catch(() => {});
 }
 
-// Called from input handlers so play() is the gesture that unlocks audio.
+// Called from input handlers, so unlock() runs inside the user gesture.
 function tune(n, quiet) {
-  ch = n;
-  cur = {};
-  if (!quiet) burst();
-  frame();
-  if (!quiet) setTimeout(ident, 400);
+  want = n;
+  if (quiet) return cut(true);
+  unlock(v);
+  transition(cut);
 }
-const step = d => tune(ORDER[(ORDER.indexOf(ch) + d + ORDER.length) % ORDER.length]);
+function cut(quiet) {
+  ch = want;
+  cur = {};
+  frame();
+  quiet || ident();
+}
+const step = d => tune(ORDER[(ORDER.indexOf(want) + d + ORDER.length) % ORDER.length]);
 
 addEventListener('keydown', e => {
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(), step(e.key === 'ArrowUp' ? 1 : -1);
@@ -81,8 +87,8 @@ addEventListener('touchend', e => {
   const dy = e.changedTouches[0].clientY - y0;
   if (Math.abs(dy) > 50) step(dy < 0 ? 1 : -1);
 });
-$('dial').addEventListener('click', e => e.target.dataset.ch && (e.stopPropagation(), tune(+e.target.dataset.ch)));
-tv.addEventListener('click', () => ch !== 2 && (ident(), sync()));
+$('board').querySelector('.dial').addEventListener('click', e => e.target.dataset.ch && (e.stopPropagation(), tune(+e.target.dataset.ch)));
+tv.addEventListener('click', () => ch !== 2 && (unlock(v), ident(), sync()));
 
 v.addEventListener('loadedmetadata', () => sync(0));
 v.addEventListener('ended', frame);

@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#000">
+  <meta name="theme-color" content="#161314">
   <title>Small Town TV</title>
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
-  <main id="tv" data-kind="board">
-    <video id="vid" playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
-    <section id="board"><div class="block">
-      <h1 id="hdr"></h1>
-      <div class="band"><div><span id="date"></span><span id="time"></span></div><div id="info"></div></div>
-      <article id="slide"></article>
-      <nav id="dial"><a data-ch="3">CH 3 OZARKS</a><a data-ch="4">CH 4 DELTA</a></nav>
-    </div></section>
-    <div id="ident"></div>
-    <div id="vignette"></div>
-    <canvas id="snow" width="160" height="120" hidden></canvas>
-    <div id="grain"></div>
+  <main id="tv" class="tv" data-kind="board">
+    <div id="screen">
+      <video id="vid" playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+      <section id="board"></section>
+    </div>
+    <div id="ident" class="ident"></div>
+    <div id="grain"><i></i></div>
+    <!-- red / green-blue split, offset by transition.js while the signal settles -->
+    <svg width="0" height="0" aria-hidden="true">
+      <filter id="reg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+        <feOffset dx="0" result="r" />
+        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" />
+        <feOffset dx="0" result="gb" />
+        <feBlend in="r" in2="gb" mode="screen" />
+      </filter>
+    </svg>
   </main>
 </body>
 </html>
