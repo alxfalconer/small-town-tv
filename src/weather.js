@@ -10,7 +10,7 @@ async function update() {
   try {
     const c = (await (await fetch(API)).json()).current;
     const wind = Math.round(c.wind_speed_10m);
-    line = `${WEATHER.name} ${Math.round(c.temperature_2m)}°F, ${SKY.find(([max]) => c.weather_code <= max)[1]}, ${wind ? `WIND ${COMPASS[Math.round(c.wind_direction_10m / 45) % 8]} ${wind} MPH` : 'CALM'}`;
+    line = `${Math.round(c.temperature_2m)}°F, ${SKY.find(([max]) => c.weather_code <= max)[1]}, ${wind ? `WIND ${COMPASS[Math.round(c.wind_direction_10m / 45) % 8]} ${wind} MPH` : 'CALM'}`;
   } catch {}
 }
 update();
