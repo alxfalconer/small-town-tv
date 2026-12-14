@@ -1,11 +1,9 @@
 import { FONTS } from './fonts.js';
 import './style.css';
 import channels from '../data/channels.json';
-import { DRIFT_MS, DRIFT_TOL } from './config.js';
+import { DRIFT_MS, DRIFT_TOL, REVEAL_MS } from './config.js';
 import { now, at, onAir } from './schedule.js';
 import { board } from './board.js';
-import { transition } from './transition.js';
-import { unlock } from './audio.js';
 import './grain.js';
 
 const font = FONTS[new URLSearchParams(location.search).get('font') - 1]; // temporary: ?font=1–6
@@ -16,7 +14,7 @@ const tv = $('tv'), v = $('vid'), id = $('ident');
 const CH = { 2: { ch: 2, name: 'BULLETIN' }, ...Object.fromEntries(channels.map(c => [c.ch, c])) };
 const ORDER = Object.keys(CH).map(Number);
 const paint = board($('board'));
-let ch, want, cur = {}, idTimer;
+let ch, cur = {}, idTimer, reveal;
 
 const item = () => ch === 2 ? { key: '2' } : at(CH[ch], now());
 const url = src => src.replace(/^public\//, import.meta.env.BASE_URL);
@@ -37,7 +35,7 @@ function show(it) {
   if (v.getAttribute('src') !== u) v.src = u; // loadedmetadata seeks
   else v.currentTime = it.offset;
   v.play().catch(() => {});
-  ident();
+  if (!tv.classList.contains('dark')) ident();
 }
 
 // Bulletin content for every non-video state.
@@ -62,20 +60,19 @@ function sync(tol = DRIFT_TOL) {
   if (v.paused) v.play().catch(() => {});
 }
 
-// Called from input handlers, so unlock() runs inside the user gesture.
+// Hard cut. Video channels J-cut: sound now, picture after REVEAL_MS of dark.
+// Runs inside the input handler, so show()'s play() is the gesture that unlocks audio (iOS).
 function tune(n, quiet) {
-  want = n;
-  if (quiet) return cut(true);
-  unlock(v);
-  transition(cut);
-}
-function cut(quiet) {
-  ch = want;
+  clearTimeout(reveal);
+  ch = n;
   cur = {};
+  const jcut = !quiet && !!item().src;
+  tv.classList.toggle('dark', jcut);
   frame();
-  quiet || ident();
+  if (jcut) reveal = setTimeout(() => (tv.classList.remove('dark'), ident()), REVEAL_MS);
+  else if (!quiet) ident();
 }
-const step = d => tune(ORDER[(ORDER.indexOf(want) + d + ORDER.length) % ORDER.length]);
+const step = d => tune(ORDER[(ORDER.indexOf(ch) + d + ORDER.length) % ORDER.length]);
 
 addEventListener('keydown', e => {
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(), step(e.key === 'ArrowUp' ? 1 : -1);
@@ -88,7 +85,7 @@ addEventListener('touchend', e => {
   if (Math.abs(dy) > 50) step(dy < 0 ? 1 : -1);
 });
 $('board').querySelector('.dial').addEventListener('click', e => e.target.dataset.ch && (e.stopPropagation(), tune(+e.target.dataset.ch)));
-tv.addEventListener('click', () => ch !== 2 && (unlock(v), ident(), sync()));
+tv.addEventListener('click', () => ch !== 2 && (ident(), sync()));
 
 v.addEventListener('loadedmetadata', () => sync(0));
 v.addEventListener('ended', frame);

@@ -15,16 +15,6 @@
     </div>
     <div id="ident" class="ident"></div>
     <div id="grain"><i></i></div>
-    <!-- red / green-blue split, offset by transition.js while the signal settles -->
-    <svg width="0" height="0" aria-hidden="true">
-      <filter id="reg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
-        <feOffset dx="0" result="r" />
-        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" />
-        <feOffset dx="0" result="gb" />
-        <feBlend in="r" in2="gb" mode="screen" />
-      </filter>
-    </svg>
   </main>
 </body>
 </html>
