@@ -1,0 +1,22 @@
+[
+  {"ep":1,"title":"WATERMELON MAN","town":"CLINTON / SHIRLEY","src":null,"duration":1116},
+  {"ep":2,"title":"KEELIE","town":"CLINTON / SHIRLEY","src":null,"duration":635},
+  {"ep":3,"title":"DRIVE-IN","town":"CLINTON / SHIRLEY","src":null,"duration":1093},
+  {"ep":4,"title":"TRACY","town":"CLINTON / SHIRLEY","src":null,"duration":1349},
+  {"ep":5,"title":"AIRFIELD","town":"CLINTON / SHIRLEY","src":null,"duration":1096},
+  {"ep":6,"title":"MCSPADDEN","town":"CLINTON / SHIRLEY","src":"public/media/ep06.mp4","duration":1311},
+  {"ep":7,"title":"CHEROKEE CHARLIE","town":"CLINTON / SHIRLEY","src":null,"duration":995},
+  {"ep":8,"title":"CHEROKEE CHARLIE (PART 2)","town":"CLINTON / SHIRLEY","src":null,"duration":1488},
+  {"ep":9,"title":"MICKEY","town":"MOUNTAIN HOME","src":"public/media/ep09.mp4","duration":1418},
+  {"ep":10,"title":"ERIC","town":"MOUNTAIN HOME","src":"public/media/ep10.mp4","duration":1557},
+  {"ep":11,"title":"HOUSE PARTY","town":"MOUNTAIN HOME","src":null,"duration":1614},
+  {"ep":12,"title":"BISON RANCH","town":"MOUNTAIN HOME","src":null,"duration":1109},
+  {"ep":13,"title":"LIBERTY","town":"MOUNTAIN HOME","src":"public/media/ep13.mp4","duration":1361},
+  {"ep":14,"title":"DARYL","town":"MOUNTAIN HOME","src":"public/media/ep14.mp4","duration":877},
+  {"ep":15,"title":"FOOTBALL PRACTICE","town":"EUDORA / LAKE VILLAGE","src":"public/media/ep15.mp4","duration":556},
+  {"ep":16,"title":"HOG HUNTER","town":"EUDORA / LAKE VILLAGE","src":"public/media/ep16.mp4","duration":700},
+  {"ep":17,"title":"PICKUP GAME","town":"EUDORA / LAKE VILLAGE","src":"public/media/ep17.mp4","duration":911},
+  {"ep":18,"title":"OLD TIMERS","town":"EUDORA / LAKE VILLAGE","src":"public/media/ep18.mp4","duration":664},
+  {"ep":19,"title":"SIERRALI'S","town":"EUDORA / LAKE VILLAGE","src":"public/media/ep19.mp4","duration":838},
+  {"ep":20,"title":"RICE FARM","town":"EUDORA / LAKE VILLAGE","src":"public/media/ep20.mp4","duration":2030}
+]

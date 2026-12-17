@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# One placeholder per episode at its channels.json duration: 426x240, title + timecode, quiet tone.
+# One placeholder per episode with a src, at its episodes.json duration: 426x240, title + timecode, quiet tone.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 FF=$(command -v /opt/homebrew/opt/ffmpeg-full/bin/ffmpeg || command -v ffmpeg) # needs drawtext
 FONT=${FONT:-/System/Library/Fonts/Menlo.ttc}
 TXT=$(mktemp); trap 'rm -f "$TXT"' EXIT
 mkdir -p public/media
-jq -r '.[].episodes[] | [.ep, .title, .duration, .src] | @tsv' data/channels.json |
+jq -r '.[] | select(.src) | [.ep, .title, .duration, .src] | @tsv' data/episodes.json |
 while IFS=$'\t' read -r ep title dur src; do
   echo "EP $ep — $title" > "$TXT" # textfile sidesteps drawtext escaping
   "$FF" -nostdin -y -loglevel error \
