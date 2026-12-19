@@ -17,7 +17,7 @@ html, body { height: 100%; background: #161314; overflow: hidden; overscroll-beh
 
 /* Bulletin: full-bleed station red, small centered block */
 .board { position: absolute; inset: 0; display: grid; place-items: center; background: #b51b20; font-size: max(2.5cqmin, 13px); }
-.block, .ident { line-height: 1.25; letter-spacing: .08em; filter: blur(.7px); text-shadow: 0 0 .23em rgba(235, 230, 220, .42); }
+.block, .ident { line-height: 1.25; letter-spacing: .08em; filter: blur(.7px); text-shadow: 0 0 .23em rgba(235, 230, 220, .36); }
 .block { width: min(56cqw, 40em); }
 @container (orientation: portrait) { .block { width: 86cqw; } }
 .board h1 { font: inherit; font-size: 1.3em; text-align: center; margin-bottom: .9em; }
